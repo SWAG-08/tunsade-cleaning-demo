@@ -40,7 +40,7 @@ const quoteForm = document.getElementById('quoteForm');
 
 // Replace this with YOUR WhatsApp number for demo testing.
 // Use country code 234, without + or leading zero.
-const businessWhatsApp = '2348133640339';
+const businessWhatsApp = '2340000000000';
 
 // Floating WhatsApp button
 
