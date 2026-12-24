@@ -40,7 +40,7 @@ const quoteForm = document.getElementById('quoteForm');
 
 // Replace this with YOUR WhatsApp number for demo testing.
 // Use country code 234, without + or leading zero.
-const businessWhatsApp = '2340000000000';
+const businessWhatsApp = '2348133640339';
 
 // Floating WhatsApp button
 
@@ -134,3 +134,9 @@ if (menuToggle && mainNav) {
         });
     });
 }
+
+// Stop customers picking a date in the past
+const dateInput = document.getElementById('preferredDate');
+const now = new Date();
+now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+dateInput.min = now.toISOString().split('T')[0];

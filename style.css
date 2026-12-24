@@ -610,18 +610,6 @@ footer p {
     display: none;
 }
 
-.faq-item summary::after {
-    content: "+";
-    position: absolute;
-    right: 0;
-    font-size: 22px;
-    top: -5px;
-    color: #568a6b;
-}
-
-.faq-item[open] summary::after {
-    content: "−";
-}
 
 .faq-item p {
     color: var(--grey);
@@ -1983,4 +1971,34 @@ footer p {
         grid-template-columns: 1fr 1fr;
         gap: 35px 15px;
     }
+}
+
+/* ===== FINAL MOBILE FIXES ===== */
+section[id] { scroll-margin-top: 75px; }
+
+@media (max-width: 768px) {
+    /* Photo sits on top, uncropped around the cleaner; text goes below it */
+    .hero {
+        --photo: min(100vw, 520px);
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        padding: calc(var(--photo) + 10px) 0 0;
+        background-color: #03231b;
+        background-size: auto var(--photo);
+        background-position: 95% top;
+    }
+    .hero-overlay {
+        background: linear-gradient(180deg,
+            transparent calc(var(--photo) - 90px),
+            #03231b var(--photo));
+    }
+    .hero-content { padding: 0 6% 35px; }
+    .hero-benefits { position: relative; padding: 20px 6%; }
+    .contact-form-wrapper input,
+    .contact-form-wrapper select,
+    .contact-form-wrapper textarea { font-size: 16px; }
+    .main-footer { padding-bottom: 90px; }
+    .floating-whatsapp > span:first-child { display: none; }
+    .floating-whatsapp { padding: 10px; }
 }
